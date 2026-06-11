@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CodeAlpha E-Commerce Store</title>
+</head>
+<body>
+
+<h1>CodeAlpha E-Commerce Store</h1>
+<p>Welcome, {{ request.user.username }}</p>
+
+<a href="/">Home</a> |
+<a href="/cart/">View Cart</a> |
+<a href="/register/">Register</a> |
+<a href="/login/">Login</a> |
+<a href="/logout/">Logout</a>
+
+<hr>
+
+{% for product in products %}
+<div style="border:1px solid black; padding:10px; margin:10px;">
+    <h2>
+    <a href="/product/{{ product.id }}/">
+        {{ product.name }}
+    </a>
+</h2>
+    <p>Price: ₹{{ product.price }}</p>
+    <p>{{ product.description }}</p>
+    <hr>
+</div>
+{% endfor %}
+
+</body>
+</html>
